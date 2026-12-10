@@ -75,10 +75,19 @@
   if (!hopLe) {
     bao('Tổ trưởng chưa gắn đường link máy chủ.<br>Mở file <b>link.js</b> trên GitHub, dán link <b>/exec</b> vào.');
   } else {
-    khung.src = link;
+    // Mã tổ: lấy từ link mời (?to=…), không có thì dùng tổ đã vào lần trước
+    var to = ''; try { to = (new URLSearchParams(location.search).get('to') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10); } catch (e) {}
+    try { if (to) localStorage.setItem('bct_to', to); else to = localStorage.getItem('bct_to') || ''; } catch (e) {}
+    var nha = location.origin + location.pathname;
+    khung.src = link + '?nha=' + encodeURIComponent(nha) + (to ? '&to=' + to : '');
+    // Ứng dụng báo đổi tổ → nhớ lại cho lần mở sau
+    window.addEventListener('message', function (e) {
+      var m = e.data && e.data.bctTo; if (typeof m !== 'string' || !/^[A-Z0-9]{0,10}$/.test(m)) return;
+      try { m ? localStorage.setItem('bct_to', m) : localStorage.removeItem('bct_to'); } catch (er) {}
+    });
     khung.addEventListener('load', function () { cho.style.opacity = '0'; setTimeout(function () { cho.style.display = 'none'; }, 400); });
     setTimeout(function () {
-      if (cho.style.display !== 'none') bao('Mạng chậm hoặc chưa mở được.', '<button class="nut trang" onclick="location.reload()">⟳ Thử lại</button><a class="nut vien" href="' + link + '" target="_blank" rel="noopener">Mở bằng trình duyệt</a>');
+      if (cho.style.display !== 'none') bao('Mạng chậm hoặc chưa mở được.', '<button class="nut trang" onclick="location.reload()">⟳ Thử lại</button><a class="nut vien" href="' + khung.src + '" target="_blank" rel="noopener">Mở bằng trình duyệt</a>');
     }, 15000);
   }
   // Nút cài đặt
