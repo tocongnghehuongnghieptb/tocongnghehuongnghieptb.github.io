@@ -1,112 +1,79 @@
 <!DOCTYPE html>
 <html lang="vi">
-<!-- App «Báo cáo tổ» · vỏ cài màn hình chính cho máy chủ Apps Script · ✅ BẢN NHÁP — thầy/cô duyệt trước khi dùng -->
+<!-- Trang chủ web Tổ Công nghệ – Hướng nghiệp · ✅ BẢN NHÁP — thầy/cô duyệt trước khi dùng -->
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Báo cáo tổ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tổ Công nghệ – Hướng nghiệp · THCS Tịnh Biên</title>
 <meta name="theme-color" content="#1e40af">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Báo cáo tổ">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="to-bao-cao/icon-192.png">
 <style>
-  html, body { margin: 0; height: 100%; background: #f3f6fb; font-family: "Segoe UI", Roboto, Arial, sans-serif; overflow: hidden; }
-  #khung { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0); bottom: 0; width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); border: 0; background: #f3f6fb; }
-  body.co-thanh #khung { bottom: 64px; height: calc(100% - 64px - env(safe-area-inset-top, 0px)); }
-  #cho { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff; text-align: center; padding: 24px;
-    background: linear-gradient(160deg, #1e3a8a, #2563eb 60%, #0ea5e9); transition: opacity .4s; }
-  #cho img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
-  #cho h1 { margin: 0; font-size: 22px; } #cho p { margin: 0; opacity: .9; max-width: 340px; }
-  .quay { width: 26px; height: 26px; border: 3px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: q .8s linear infinite; }
-  @keyframes q { to { transform: rotate(360deg); } }
-  .nut { border: 0; border-radius: 12px; padding: 11px 18px; font-weight: 700; font-size: 15px; cursor: pointer; text-decoration: none; display: inline-block; }
-  .nut.trang { background: #fff; color: #1e40af; } .nut.vien { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.7); }
-  #thanhCai { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; z-index: 4; display: none; align-items: center; gap: 10px; padding: 0 12px calc(env(safe-area-inset-bottom, 0px)); background: #1e3a8a; color: #fff; font-size: 14px; }
-  body.co-thanh #thanhCai { display: flex; }
-  #thanhCai img { width: 36px; height: 36px; border-radius: 9px; } #thanhCai span { flex: 1; line-height: 1.25; }
-  #thanhCai .nut { padding: 8px 12px; font-size: 14px; } #thanhCai .x { background: none; border: 0; color: #cbd5e1; font-size: 22px; cursor: pointer; }
-  #ios { position: fixed; inset: 0; z-index: 9; background: rgba(15,23,42,.55); display: none; align-items: flex-end; justify-content: center; }
-  #ios .hop { background: #fff; border-radius: 18px 18px 0 0; padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px)); width: 100%; max-width: 480px; color: #0f172a; }
-  #ios ol { padding-left: 20px; line-height: 1.7; } #ios b.k { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 6px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: #f3f6fb; color: #0f172a; line-height: 1.5; }
+  header { background: linear-gradient(130deg, #1e3a8a, #2563eb 55%, #0ea5e9); color: #fff; padding: 34px 18px 90px; position: relative; overflow: hidden; }
+  header .trong { max-width: 960px; margin: 0 auto; display: flex; gap: 22px; align-items: center; flex-wrap: wrap; position: relative; z-index: 1; }
+  header h1 { margin: 0; font-size: clamp(24px, 4.5vw, 36px); line-height: 1.2; }
+  header p { margin: 6px 0 0; color: #dbeafe; font-size: 16px; }
+  .nhan { display: inline-block; background: rgba(255,255,255,.18); padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  header svg.trang-tri { position: absolute; right: -40px; bottom: -30px; width: 420px; opacity: .18; }
+  main { max-width: 960px; margin: -60px auto 40px; padding: 0 14px; position: relative; z-index: 2; }
+  .luoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  a.the { display: flex; flex-direction: column; gap: 10px; background: #fff; border-radius: 18px; padding: 20px; text-decoration: none; color: inherit;
+    border: 1px solid #e2e8f0; box-shadow: 0 6px 22px rgba(30,64,175,.08); transition: transform .15s, box-shadow .15s; }
+  a.the:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(30,64,175,.16); }
+  a.the.chinh { background: linear-gradient(140deg, #ffffff 40%, #eff6ff); border: 2px solid #93c5fd; }
+  a.the img, a.the .bt { width: 64px; height: 64px; border-radius: 16px; }
+  a.the .bt { display: grid; place-items: center; font-size: 34px; }
+  a.the h2 { margin: 0; font-size: 19px; }
+  a.the p { margin: 0; color: #475569; font-size: 14.5px; }
+  a.the .di { margin-top: auto; font-weight: 700; color: #1d4ed8; }
+  .cai { margin-top: 18px; background: #fff; border-radius: 18px; padding: 18px 20px; border: 1px solid #e2e8f0; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .cai b.k { background: #dbeafe; color: #1e40af; padding: 1px 7px; border-radius: 6px; }
+  footer { text-align: center; color: #64748b; font-size: 13px; margin: 26px 0 30px; }
 </style>
 </head>
 <body>
-<div id="cho">
-  <img src="icon-192.png" alt="">
-  <h1>Tổng hợp báo cáo tổ</h1>
-  <div class="quay" id="quay"></div>
-  <p id="choChu">Đang mở…</p>
-  <div id="choNut" style="display:none;gap:10px;flex-wrap:wrap;justify-content:center"></div>
-  <small style="position:absolute;bottom:calc(14px + env(safe-area-inset-bottom, 0px));opacity:.75">✅ BẢN NHÁP — thầy/cô duyệt trước khi dùng</small>
-</div>
-<iframe id="khung" title="Tổng hợp báo cáo tổ" allow="camera; clipboard-write; clipboard-read"></iframe>
-
-<div id="thanhCai">
-  <img src="icon-192.png" alt="">
-  <span><b>Cài app lên điện thoại</b><br>Có biểu tượng trên màn hình chính, mở 1 chạm</span>
-  <button class="nut trang" id="nutCai">Cài đặt</button>
-  <button class="x" id="anCai" aria-label="Ẩn">×</button>
-</div>
-<div id="ios"><div class="hop">
-  <h3 style="margin-top:0">📲 Thêm vào màn hình chính (iPhone)</h3>
-  <ol>
-    <li>Mở trang này bằng <b>Safari</b>.</li>
-    <li>Bấm nút <b class="k">Chia sẻ ⬆︎</b> ở thanh dưới.</li>
-    <li>Kéo xuống, chọn <b class="k">Thêm vào MH chính</b>.</li>
-    <li>Bấm <b class="k">Thêm</b> — biểu tượng «Báo cáo tổ» hiện trên màn hình.</li>
-  </ol>
-  <button class="nut trang" style="background:#2563eb;color:#fff;width:100%" onclick="document.getElementById('ios').style.display='none'">Đã hiểu</button>
-</div></div>
-
-<script src="link.js"></script>
-<script>
-(function () {
-  var link = (window.LINK_MAY_CHU || '').trim(), cho = document.getElementById('cho'), khung = document.getElementById('khung');
-  var hopLe = /^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(link);
-  function bao(chu, nut) {
-    document.getElementById('quay').style.display = 'none';
-    document.getElementById('choChu').innerHTML = chu;
-    var k = document.getElementById('choNut'); k.innerHTML = nut || ''; k.style.display = nut ? 'flex' : 'none';
-  }
-  if (!hopLe) {
-    bao('Tổ trưởng chưa gắn đường link máy chủ.<br>Mở file <b>link.js</b> trên GitHub, dán link <b>/exec</b> vào.');
-  } else {
-    // Mã tổ: lấy từ link mời (?to=…), không có thì dùng tổ đã vào lần trước
-    var to = ''; try { to = (new URLSearchParams(location.search).get('to') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10); } catch (e) {}
-    try { if (to) localStorage.setItem('bct_to', to); else to = localStorage.getItem('bct_to') || ''; } catch (e) {}
-    var nha = location.origin + location.pathname;
-    khung.src = link + '?nha=' + encodeURIComponent(nha) + (to ? '&to=' + to : '');
-    // Ứng dụng báo đổi tổ → nhớ lại cho lần mở sau
-    window.addEventListener('message', function (e) {
-      var m = e.data && e.data.bctTo; if (typeof m !== 'string' || !/^[A-Z0-9]{0,10}$/.test(m)) return;
-      try { m ? localStorage.setItem('bct_to', m) : localStorage.removeItem('bct_to'); } catch (er) {}
-    });
-    khung.addEventListener('load', function () { cho.style.opacity = '0'; setTimeout(function () { cho.style.display = 'none'; }, 400); });
-    setTimeout(function () {
-      if (cho.style.display !== 'none') bao('Mạng chậm hoặc chưa mở được.', '<button class="nut trang" onclick="location.reload()">⟳ Thử lại</button><a class="nut vien" href="' + khung.src + '" target="_blank" rel="noopener">Mở bằng trình duyệt</a>');
-    }, 15000);
-  }
-  // Nút cài đặt
-  var dungRieng = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  var iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var daAn = false; try { daAn = localStorage.getItem('bct_an_cai') === '1'; } catch (e) {}
-  var loiMoi = null;
-  function hienThanh() { if (!dungRieng && !daAn) document.body.classList.add('co-thanh'); }
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); loiMoi = e; hienThanh(); });
-  if (iOS) hienThanh();
-  document.getElementById('nutCai').onclick = function () {
-    if (loiMoi) { loiMoi.prompt(); loiMoi.userChoice.then(function () { loiMoi = null; document.body.classList.remove('co-thanh'); }); }
-    else if (iOS) document.getElementById('ios').style.display = 'flex';
-    else alert('Trên Chrome: bấm dấu ⋮ góc phải trên → «Thêm vào màn hình chính» (hoặc «Cài đặt ứng dụng»).');
-  };
-  document.getElementById('anCai').onclick = function () { document.body.classList.remove('co-thanh'); try { localStorage.setItem('bct_an_cai', '1'); } catch (e) {} };
-  window.addEventListener('appinstalled', function () { document.body.classList.remove('co-thanh'); });
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
-})();
-</script>
+<header>
+  <svg class="trang-tri" viewBox="0 0 200 150" aria-hidden="true">
+    <rect x="10" y="90" width="30" height="55" rx="5" fill="#fff"/><rect x="50" y="60" width="30" height="85" rx="5" fill="#fff"/><rect x="90" y="30" width="30" height="115" rx="5" fill="#fff"/>
+    <circle cx="160" cy="45" r="32" fill="none" stroke="#fff" stroke-width="10"/><path d="M143 46l12 12 22-24" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="trong">
+    <img src="to-bao-cao/icon-192.png" alt="" style="width:84px;height:84px;border-radius:20px;box-shadow:0 10px 26px rgba(0,0,0,.25)">
+    <div>
+      <span class="nhan">Năm học 2026 – 2027</span>
+      <h1>Tổ Công nghệ – Hướng nghiệp</h1>
+      <p>Trường THCS Tịnh Biên · Góc làm việc chung của tổ</p>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="luoi">
+    <a class="the chinh" href="to-bao-cao/">
+      <img src="to-bao-cao/icon-192.png" alt="">
+      <h2>Báo cáo tổ</h2>
+      <p>Nộp khảo sát, báo cáo, ảnh – tệp minh chứng. Đăng nhập bằng tên + mã PIN tổ trưởng cấp. Chỉ tổ trưởng và người được phân công xem tổng hợp.</p>
+      <span class="di">Mở app →</span>
+    </a>
+    <a class="the" href="https://leanh2004ggv3-del.github.io/tro_ly_thong_minh/to-truong/" target="_blank" rel="noopener">
+      <div class="bt" style="background:#fef3c7">🧰</div>
+      <h2>Tổ trưởng số</h2>
+      <p>Bộ công cụ cho tổ trưởng: lịch năm, phân công, biên bản, tiến độ, soạn đề, song ngữ…</p>
+      <span class="di">Mở công cụ ↗</span>
+    </a>
+    <a class="the" href="https://leanh2004ggv3-del.github.io/tro_ly_thong_minh/" target="_blank" rel="noopener">
+      <div class="bt" style="background:#dcfce7">🤖</div>
+      <h2>Trợ lý thông minh</h2>
+      <p>Trợ lý soạn bài, bài giảng 3D, e-learning Công nghệ, ứng dụng thực hành ảo.</p>
+      <span class="di">Mở web ↗</span>
+    </a>
+  </div>
+  <div class="cai">
+    <div style="font-size:34px">📲</div>
+    <div style="flex:1;min-width:240px"><b>Cài app «Báo cáo tổ» lên điện thoại:</b> bấm <b>Mở app</b> ở trên →
+      Android (Chrome) bấm <b class="k">Cài đặt</b> ở thanh dưới · iPhone (Safari) bấm <b class="k">Chia sẻ ⬆︎</b> → <b class="k">Thêm vào MH chính</b>.</div>
+  </div>
+</main>
+<footer>© Tổ Công nghệ – Hướng nghiệp, THCS Tịnh Biên · ✅ BẢN NHÁP — thầy/cô duyệt trước khi dùng</footer>
 </body>
 </html>
