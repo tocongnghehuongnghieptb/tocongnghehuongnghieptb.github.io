@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<!-- Trang chủ web Tổ Công nghệ – Hướng nghiệp · ✅ BẢN NHÁP — thầy/cô duyệt trước khi dùng -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tổ Công nghệ – Hướng nghiệp · THCS Tịnh Biên</title>
+<meta name="theme-color" content="#1e40af">
+<link rel="icon" href="to-bao-cao/icon-192.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: #f3f6fb; color: #0f172a; line-height: 1.5; }
+  header { background: linear-gradient(130deg, #1e3a8a, #2563eb 55%, #0ea5e9); color: #fff; padding: 34px 18px 90px; position: relative; overflow: hidden; }
+  header .trong { max-width: 960px; margin: 0 auto; display: flex; gap: 22px; align-items: center; flex-wrap: wrap; position: relative; z-index: 1; }
+  header h1 { margin: 0; font-size: clamp(24px, 4.5vw, 36px); line-height: 1.2; }
+  header p { margin: 6px 0 0; color: #dbeafe; font-size: 16px; }
+  .nhan { display: inline-block; background: rgba(255,255,255,.18); padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  header svg.trang-tri { position: absolute; right: -40px; bottom: -30px; width: 420px; opacity: .18; }
+  main { max-width: 960px; margin: -60px auto 40px; padding: 0 14px; position: relative; z-index: 2; }
+  .luoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  a.the { display: flex; flex-direction: column; gap: 10px; background: #fff; border-radius: 18px; padding: 20px; text-decoration: none; color: inherit;
+    border: 1px solid #e2e8f0; box-shadow: 0 6px 22px rgba(30,64,175,.08); transition: transform .15s, box-shadow .15s; }
+  a.the:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(30,64,175,.16); }
+  a.the.chinh { background: linear-gradient(140deg, #ffffff 40%, #eff6ff); border: 2px solid #93c5fd; }
+  a.the img, a.the .bt { width: 64px; height: 64px; border-radius: 16px; }
+  a.the .bt { display: grid; place-items: center; font-size: 34px; }
+  a.the h2 { margin: 0; font-size: 19px; }
+  a.the p { margin: 0; color: #475569; font-size: 14.5px; }
+  a.the .di { margin-top: auto; font-weight: 700; color: #1d4ed8; }
+  .cai { margin-top: 18px; background: #fff; border-radius: 18px; padding: 18px 20px; border: 1px solid #e2e8f0; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .cai b.k { background: #dbeafe; color: #1e40af; padding: 1px 7px; border-radius: 6px; }
+  footer { text-align: center; color: #64748b; font-size: 13px; margin: 26px 0 30px; }
+</style>
+</head>
+<body>
+<header>
+  <svg class="trang-tri" viewBox="0 0 200 150" aria-hidden="true">
+    <rect x="10" y="90" width="30" height="55" rx="5" fill="#fff"/><rect x="50" y="60" width="30" height="85" rx="5" fill="#fff"/><rect x="90" y="30" width="30" height="115" rx="5" fill="#fff"/>
+    <circle cx="160" cy="45" r="32" fill="none" stroke="#fff" stroke-width="10"/><path d="M143 46l12 12 22-24" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="trong">
+    <img src="to-bao-cao/icon-192.png" alt="" style="width:84px;height:84px;border-radius:20px;box-shadow:0 10px 26px rgba(0,0,0,.25)">
+    <div>
+      <span class="nhan">Năm học 2026 – 2027</span>
+      <h1>Tổ Công nghệ – Hướng nghiệp</h1>
+      <p>Trường THCS Tịnh Biên · Góc làm việc chung của tổ</p>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="luoi">
+    <a class="the chinh" href="to-bao-cao/">
+      <img src="to-bao-cao/icon-192.png" alt="">
+      <h2>Báo cáo tổ</h2>
+      <p>Nộp khảo sát, báo cáo, ảnh – tệp minh chứng. Đăng nhập bằng tên + mã PIN tổ trưởng cấp. Chỉ tổ trưởng và người được phân công xem tổng hợp.</p>
+      <span class="di">Mở app →</span>
+    </a>
+    <a class="the" href="https://leanh2004ggv3-del.github.io/tro_ly_thong_minh/to-truong/" target="_blank" rel="noopener">
+      <div class="bt" style="background:#fef3c7">🧰</div>
+      <h2>Tổ trưởng số</h2>
+      <p>Bộ công cụ cho tổ trưởng: lịch năm, phân công, biên bản, tiến độ, soạn đề, song ngữ…</p>
+      <span class="di">Mở công cụ ↗</span>
+    </a>
+    <a class="the" href="https://leanh2004ggv3-del.github.io/tro_ly_thong_minh/" target="_blank" rel="noopener">
+      <div class="bt" style="background:#dcfce7">🤖</div>
+      <h2>Trợ lý thông minh</h2>
+      <p>Trợ lý soạn bài, bài giảng 3D, e-learning Công nghệ, ứng dụng thực hành ảo.</p>
+      <span class="di">Mở web ↗</span>
+    </a>
+  </div>
+  <div class="cai">
+    <div style="font-size:34px">📲</div>
+    <div style="flex:1;min-width:240px"><b>Cài app «Báo cáo tổ» lên điện thoại:</b> bấm <b>Mở app</b> ở trên →
+      Android (Chrome) bấm <b class="k">Cài đặt</b> ở thanh dưới · iPhone (Safari) bấm <b class="k">Chia sẻ ⬆︎</b> → <b class="k">Thêm vào MH chính</b>.</div>
+  </div>
+</main>
+<footer>© Tổ Công nghệ – Hướng nghiệp, THCS Tịnh Biên · ✅ BẢN NHÁP — thầy/cô duyệt trước khi dùng</footer>
+</body>
+</html>

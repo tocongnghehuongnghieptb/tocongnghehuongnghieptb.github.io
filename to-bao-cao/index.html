@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<!-- App «Báo cáo tổ» · vỏ cài màn hình chính cho máy chủ Apps Script · ✅ BẢN NHÁP — thầy/cô duyệt trước khi dùng -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Báo cáo tổ</title>
+<meta name="theme-color" content="#1e40af">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Báo cáo tổ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #f3f6fb; font-family: "Segoe UI", Roboto, Arial, sans-serif; overflow: hidden; }
+  #khung { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0); bottom: 0; width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); border: 0; background: #f3f6fb; }
+  body.co-thanh #khung { bottom: 64px; height: calc(100% - 64px - env(safe-area-inset-top, 0px)); }
+  #cho { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff; text-align: center; padding: 24px;
+    background: linear-gradient(160deg, #1e3a8a, #2563eb 60%, #0ea5e9); transition: opacity .4s; }
+  #cho img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  #cho h1 { margin: 0; font-size: 22px; } #cho p { margin: 0; opacity: .9; max-width: 340px; }
+  .quay { width: 26px; height: 26px; border: 3px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: q .8s linear infinite; }
+  @keyframes q { to { transform: rotate(360deg); } }
+  .nut { border: 0; border-radius: 12px; padding: 11px 18px; font-weight: 700; font-size: 15px; cursor: pointer; text-decoration: none; display: inline-block; }
+  .nut.trang { background: #fff; color: #1e40af; } .nut.vien { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.7); }
+  #thanhCai { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; z-index: 4; display: none; align-items: center; gap: 10px; padding: 0 12px calc(env(safe-area-inset-bottom, 0px)); background: #1e3a8a; color: #fff; font-size: 14px; }
+  body.co-thanh #thanhCai { display: flex; }
+  #thanhCai img { width: 36px; height: 36px; border-radius: 9px; } #thanhCai span { flex: 1; line-height: 1.25; }
+  #thanhCai .nut { padding: 8px 12px; font-size: 14px; } #thanhCai .x { background: none; border: 0; color: #cbd5e1; font-size: 22px; cursor: pointer; }
+  #ios { position: fixed; inset: 0; z-index: 9; background: rgba(15,23,42,.55); display: none; align-items: flex-end; justify-content: center; }
+  #ios .hop { background: #fff; border-radius: 18px 18px 0 0; padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px)); width: 100%; max-width: 480px; color: #0f172a; }
+  #ios ol { padding-left: 20px; line-height: 1.7; } #ios b.k { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div id="cho">
+  <img src="icon-192.png" alt="">
+  <h1>Tổng hợp báo cáo tổ</h1>
+  <div class="quay" id="quay"></div>
+  <p id="choChu">Đang mở…</p>
+  <div id="choNut" style="display:none;gap:10px;flex-wrap:wrap;justify-content:center"></div>
+  <small style="position:absolute;bottom:calc(14px + env(safe-area-inset-bottom, 0px));opacity:.75">✅ BẢN NHÁP — thầy/cô duyệt trước khi dùng</small>
+</div>
+<iframe id="khung" title="Tổng hợp báo cáo tổ" allow="camera; clipboard-write; clipboard-read"></iframe>
+
+<div id="thanhCai">
+  <img src="icon-192.png" alt="">
+  <span><b>Cài app lên điện thoại</b><br>Có biểu tượng trên màn hình chính, mở 1 chạm</span>
+  <button class="nut trang" id="nutCai">Cài đặt</button>
+  <button class="x" id="anCai" aria-label="Ẩn">×</button>
+</div>
+<div id="ios"><div class="hop">
+  <h3 style="margin-top:0">📲 Thêm vào màn hình chính (iPhone)</h3>
+  <ol>
+    <li>Mở trang này bằng <b>Safari</b>.</li>
+    <li>Bấm nút <b class="k">Chia sẻ ⬆︎</b> ở thanh dưới.</li>
+    <li>Kéo xuống, chọn <b class="k">Thêm vào MH chính</b>.</li>
+    <li>Bấm <b class="k">Thêm</b> — biểu tượng «Báo cáo tổ» hiện trên màn hình.</li>
+  </ol>
+  <button class="nut trang" style="background:#2563eb;color:#fff;width:100%" onclick="document.getElementById('ios').style.display='none'">Đã hiểu</button>
+</div></div>
+
+<script src="link.js"></script>
+<script>
+(function () {
+  var link = (window.LINK_MAY_CHU || '').trim(), cho = document.getElementById('cho'), khung = document.getElementById('khung');
+  var hopLe = /^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(link);
+  function bao(chu, nut) {
+    document.getElementById('quay').style.display = 'none';
+    document.getElementById('choChu').innerHTML = chu;
+    var k = document.getElementById('choNut'); k.innerHTML = nut || ''; k.style.display = nut ? 'flex' : 'none';
+  }
+  if (!hopLe) {
+    bao('Tổ trưởng chưa gắn đường link máy chủ.<br>Mở file <b>link.js</b> trên GitHub, dán link <b>/exec</b> vào.');
+  } else {
+    khung.src = link;
+    khung.addEventListener('load', function () { cho.style.opacity = '0'; setTimeout(function () { cho.style.display = 'none'; }, 400); });
+    setTimeout(function () {
+      if (cho.style.display !== 'none') bao('Mạng chậm hoặc chưa mở được.', '<button class="nut trang" onclick="location.reload()">⟳ Thử lại</button><a class="nut vien" href="' + link + '" target="_blank" rel="noopener">Mở bằng trình duyệt</a>');
+    }, 15000);
+  }
+  // Nút cài đặt
+  var dungRieng = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  var iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var daAn = false; try { daAn = localStorage.getItem('bct_an_cai') === '1'; } catch (e) {}
+  var loiMoi = null;
+  function hienThanh() { if (!dungRieng && !daAn) document.body.classList.add('co-thanh'); }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); loiMoi = e; hienThanh(); });
+  if (iOS) hienThanh();
+  document.getElementById('nutCai').onclick = function () {
+    if (loiMoi) { loiMoi.prompt(); loiMoi.userChoice.then(function () { loiMoi = null; document.body.classList.remove('co-thanh'); }); }
+    else if (iOS) document.getElementById('ios').style.display = 'flex';
+    else alert('Trên Chrome: bấm dấu ⋮ góc phải trên → «Thêm vào màn hình chính» (hoặc «Cài đặt ứng dụng»).');
+  };
+  document.getElementById('anCai').onclick = function () { document.body.classList.remove('co-thanh'); try { localStorage.setItem('bct_an_cai', '1'); } catch (e) {} };
+  window.addEventListener('appinstalled', function () { document.body.classList.remove('co-thanh'); });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>
